@@ -1,0 +1,14 @@
+# tekton/pipelinerun.yaml
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: python-app-pipelinerun
+  namespace: ci-cd
+spec:
+  pipelineRef:
+    name: python-app-pipeline
+  params:
+    - name: IMAGE
+      value: docker.io/Galass763/python-gitops-app:latest
+  serviceAccountName: tekton-bot
+

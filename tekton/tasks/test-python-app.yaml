@@ -1,0 +1,15 @@
+# tekton/tasks/test-python-app.yaml
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: test-python-app
+  namespace: ci-cd
+spec:
+  steps:
+    - name: test
+      image: python:3.12
+      workingDir: /workspace/app
+      script: |
+        #!/bin/sh
+        pip install -r requirements.txt
+        pytest tests/

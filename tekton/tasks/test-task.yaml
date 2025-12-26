@@ -1,0 +1,17 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: test-python-app
+  namespace: ci-cd
+spec:
+  params:
+    - name: IMAGE
+      type: string
+  steps:
+    - name: run-tests
+      image: python:3.12
+      script: |
+        #!/bin/bash
+        echo "Lancement des tests unitaires..."
+        python -m unittest discover -s tests
+

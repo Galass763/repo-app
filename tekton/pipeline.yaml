@@ -1,0 +1,24 @@
+# tekton/pipeline.yaml
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: python-app-pipeline
+  namespace: ci-cd
+spec:
+  params:
+    - name: IMAGE
+      description: Docker image to build
+      type: string
+  tasks:
+    - name: build
+      taskRef:
+        name: build-python-app
+      params:
+        - name: IMAGE
+          value: $(params.IMAGE)
+    - name: test
+      runAfter:
+        - build
+      taskRef:
+        name: test-python-app
+

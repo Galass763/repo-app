@@ -1,0 +1,17 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: build-python-app
+spec:
+  params:
+    - name: IMAGE
+      type: string
+      description: "Nom de l'image Docker à construire"
+  steps:
+    - name: build
+      image: docker:24.0.5
+      script: |
+        #!/bin/sh
+        docker build -t $(params.IMAGE) .
+        docker push $(params.IMAGE)
+
