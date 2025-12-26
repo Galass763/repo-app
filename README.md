@@ -12,3 +12,4 @@
 1. Créer namespace CI/CD:
 ```bash
 kubectl create namespace ci-cd
+# repo-app
